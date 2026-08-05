@@ -1,0 +1,15 @@
+/// Task priority levels, implementing [Comparable] for sorting.
+enum Priority implements Comparable<Priority> {
+  low(1),
+  medium(2),
+  high(3);
+
+  final int level;
+  const Priority(this.level);
+
+  /// Display-friendly name in uppercase (e.g. "HIGH").
+  String get displayName => name.toUpperCase();
+
+  @override
+  int compareTo(Priority other) => level.compareTo(other.level);
+}
