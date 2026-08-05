@@ -4,8 +4,9 @@ enum Priority implements Comparable<Priority> {
   medium(2),
   high(3);
 
-  final int level;
   const Priority(this.level);
+
+  final int level;
 
   /// Display-friendly name in uppercase (e.g. "HIGH").
   String get displayName => name.toUpperCase();

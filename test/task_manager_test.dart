@@ -120,9 +120,9 @@ void main() {
 
   test('Tri des tâches par priorité (haute en premier)', () async {
     await service.addTask(title: 'Basse', priority: Priority.low);
-    await Future.delayed(Duration(milliseconds: 10));
+    await Future<void>.delayed(const Duration(milliseconds: 10));
     await service.addTask(title: 'Haute', priority: Priority.high);
-    await Future.delayed(Duration(milliseconds: 10));
+    await Future<void>.delayed(const Duration(milliseconds: 10));
     await service.addTask(title: 'Moyenne', priority: Priority.medium);
 
     final tasks = await service.getSortedTasks(
@@ -136,9 +136,9 @@ void main() {
 
   test('Tri des tâches par date de création', () async {
     await service.addTask(title: 'Première', priority: Priority.low);
-    await Future.delayed(Duration(milliseconds: 10));
+    await Future<void>.delayed(const Duration(milliseconds: 10));
     await service.addTask(title: 'Deuxième', priority: Priority.high);
-    await Future.delayed(Duration(milliseconds: 10));
+    await Future<void>.delayed(const Duration(milliseconds: 10));
     await service.addTask(title: 'Troisième', priority: Priority.medium);
 
     final tasks = await service.getSortedTasks(sortBy: TaskSortOption.date);
@@ -155,7 +155,7 @@ void main() {
   test('Sérialisation/Désérialisation JSON aller-retour', () async {
     final deadline = DateTime(2026, 9, 15);
     await service.addTask(title: 'Standard', priority: Priority.low);
-    await Future.delayed(Duration(milliseconds: 10));
+    await Future<void>.delayed(const Duration(milliseconds: 10));
     await service.addTask(
       title: 'Urgente',
       priority: Priority.high,

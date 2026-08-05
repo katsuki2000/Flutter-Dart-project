@@ -62,17 +62,17 @@ ArgParser _buildParser() {
         abbr: 'd', help: 'Date limite (format ISO 8601, ex: 2026-08-15)');
 
   parser.commands['list']!
-    ..addOption('sort',
+    .addOption('sort',
         abbr: 's',
         allowed: ['priority', 'date'],
         defaultsTo: 'date',
         help: 'Critère de tri');
 
   parser.commands['done']!
-    ..addOption('id', abbr: 'i', mandatory: true, help: 'ID de la tâche');
+    .addOption('id', abbr: 'i', mandatory: true, help: 'ID de la tâche');
 
   parser.commands['delete']!
-    ..addOption('id', abbr: 'i', mandatory: true, help: 'ID de la tâche');
+    .addOption('id', abbr: 'i', mandatory: true, help: 'ID de la tâche');
 
   return parser;
 }
@@ -121,7 +121,7 @@ Future<void> _handleList(ArgResults command, TaskService service) async {
     final deadlineInfo = switch (task) {
       UrgentTask(:final deadline) =>
         ' │ 📅 ${deadline.toIso8601String().split("T").first}',
-      StandardTask() => '',
+      _ => '',
     };
     print(
         '$status  ${task.id} │ ${task.title} (${task.priority.displayName})$deadlineInfo');

@@ -8,9 +8,9 @@ import 'repository.dart';
 /// JSON file-backed implementation of [Repository] for [Task] objects.
 /// Delegates deserialization to [Task.fromJson] polymorphic factory.
 class JsonTaskRepository implements Repository<Task> {
-  final File _file;
-
   JsonTaskRepository(String filePath) : _file = File(filePath);
+
+  final File _file;
 
   @override
   Future<List<Task>> getAll() async {

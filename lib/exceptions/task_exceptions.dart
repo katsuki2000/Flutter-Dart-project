@@ -1,25 +1,28 @@
-/// Base sealed exception class for all task-related errors.
-/// Using `sealed` enables exhaustive pattern matching in catch blocks.
-sealed class TaskException implements Exception {
-  final String message;
+/// Custom exception hierarchy for task operations.
+///
+/// Uses standard `class` (not `sealed`/`final`) to allow extensibility
+/// by consumers of this library.
+class TaskException implements Exception {
   const TaskException(this.message);
+
+  final String message;
 
   @override
   String toString() => '$runtimeType: $message';
 }
 
 /// Thrown when a task with the given ID cannot be found.
-final class TaskNotFoundException extends TaskException {
+class TaskNotFoundException extends TaskException {
   const TaskNotFoundException(String id)
       : super('Tâche introuvable (ID: $id).');
 }
 
 /// Thrown when task input data is invalid (e.g. empty title).
-final class InvalidTaskDataException extends TaskException {
+class InvalidTaskDataException extends TaskException {
   const InvalidTaskDataException(super.message);
 }
 
 /// Thrown when a storage read/write operation fails.
-final class StorageException extends TaskException {
+class StorageException extends TaskException {
   const StorageException(super.message);
 }

@@ -9,9 +9,9 @@ enum TaskSortOption { priority, date }
 /// Business service layer that orchestrates task operations
 /// through the injected [Repository].
 class TaskService {
-  final Repository<Task> _repository;
-
   TaskService(this._repository);
+
+  final Repository<Task> _repository;
 
   /// Creates and persists a new task.
   /// Creates an [UrgentTask] if [deadline] is provided, otherwise a [StandardTask].
