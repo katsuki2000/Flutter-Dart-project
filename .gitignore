@@ -1,0 +1,22 @@
+# Dart SDK generated files
+.dart_tool/
+.packages
+
+# Pub dependencies
+.pub/
+pubspec.lock
+
+# Build output
+build/
+
+# IDE files
+.idea/
+*.iml
+.vscode/
+
+# App-generated data
+tasks.json
+
+# OS files
+.DS_Store
+Thumbs.db
